@@ -1,5 +1,11 @@
 # Releases
 
+## 0.0.7 — 2026-12-29 — 613531080c38
+
+### Functional changes
+- The package installs the signed apt source `/etc/apt/sources.list.d/npstash.sources` with the public key of the repository. No manual change of the apt sources is necessary. Delete the old file `/etc/apt/sources.list.d/npstash.list`.
+- A purge of the last npstash package deletes the apt source.
+
 ## 0.0.6 — 2026-12-22 — 5ca30bbe6054
 
 ### Functional changes

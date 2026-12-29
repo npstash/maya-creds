@@ -235,3 +235,5 @@
 - 20261211-15 Opus-5.5 85c90f7af5b1 The repr of a Credential does not show the secrets
 - 20261222-01 Nestor 5ca30bbe6054 Rename maya-auth to maya-creds completely: repository, wheel, import, apt package, release tag, command creds, environment variable CREDS_TRANSPORT_SOCKET and the backup folder; no old name stays
 - 20261222-02 Nestor 5ca30bbe6054 The cryptographic labels, the keyring service and the vault format keep their names, so that each existing vault opens
+- 20261229-01 Opus-5.6/Nestor 613531080c38 The postinst writes the shared apt source /etc/apt/sources.list.d/npstash.sources with the public key of the repository at each installation and upgrade
+- 20261229-02 Opus-5.6/Nestor 613531080c38 The purge of the last npstash package deletes the apt source; a removal keeps it

@@ -314,10 +314,10 @@ commit and push the two vault homes. `push-enrol` does this for `enrol` and `app
 
 ## Install the creds command
 
-The apt package `maya-creds` installs the command `creds` and its bash completion. Add the package source one time:
+The apt package `maya-creds` installs the command `creds` and its bash completion. Install the apt source and the package:
 
 ```bash
-echo 'deb [trusted=yes] https://npstash.github.io/apt stable main' | sudo tee /etc/apt/sources.list.d/npstash.list
+sudo curl -fsSL -o /etc/apt/sources.list.d/npstash.sources https://npstash.github.io/apt/npstash.sources
 sudo apt update
 sudo apt install maya-creds
 ```
@@ -335,7 +335,10 @@ sudo apt install "./maya-creds_${version}_all.deb"
 - Its postinst makes `/opt/maya-creds/.venv` and installs the wheel `maya-creds` of the same release
   from GitHub, and the dependencies from PyPI. The installation needs access to the two sites.
 - The bash completion is `/usr/share/bash-completion/completions/creds`. It needs the package `bash-completion`.
-- `apt remove maya-creds` also deletes `/opt/maya-creds/.venv`.
+- Its postinst also writes the signed apt source `/etc/apt/sources.list.d/npstash.sources`. Thus the installation of
+  the `.deb` of a release also gives the later upgrades.
+- `apt remove maya-creds` also deletes `/opt/maya-creds/.venv`. The purge of the last npstash package deletes the apt
+  source.
 
 ## Copy and move
 

@@ -15,4 +15,4 @@ from maya_creds.store import CredentialStore, Preload
 
 __all__ = ["Credential", "CredentialStore", "CredentialStoreError", "CredentialStoreFactory", "FakeSecret",
            "FakeSystem", "MissKind", "Preload", "SecretNotFoundError", "SourceMiss", "VaultHome"]
-__version__ = "0.0.6"
+__version__ = "0.0.7"

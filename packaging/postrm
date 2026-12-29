@@ -1,5 +1,6 @@
 #!/bin/sh
-# Delete the virtual environment of maya-creds, and the folder when it is empty.
+# Delete the virtual environment of maya-creds, and the folder when it is empty. At purge also delete the apt source
+# after the last npstash package.
 set -e
 prefix=/opt/maya-creds
 
@@ -11,6 +12,12 @@ case "$1" in
             find "$prefix/src" -depth -type d -empty -delete
         fi
         [ ! -d "$prefix" ] || rmdir --ignore-fail-on-non-empty "$prefix"
+        if [ "$1" = purge ]; then
+            # The apt source stays while another npstash package is installed.
+            if ! ls /usr/share/*/npstash.sources >/dev/null 2>&1; then
+                rm -f /etc/apt/sources.list.d/npstash.sources
+            fi
+        fi
         ;;
     upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
         ;;

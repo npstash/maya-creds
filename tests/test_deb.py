@@ -79,6 +79,7 @@ def test_the_control_fields(deb: Path) -> None:
 def test_the_file_list(deb: Path) -> None:
     files = sorted(n for n, _ in regular(members(fsys(deb))))
     expected = sorted(["opt/maya-creds/requirements.txt", "usr/bin/creds", "usr/share/bash-completion/completions/creds",
+                       "usr/share/maya-creds/npstash.sources",
                        *(f"opt/maya-creds/src/{f}" for f in CLI_FILES)])
     assert files == expected
     assert "maya_creds_cli/templates/.githooks/pre-commit" in CLI_FILES        # hidden files are in the list
@@ -122,6 +123,16 @@ def test_the_wheel_declares_the_imports_of_the_cli() -> None:
 def test_the_completion(deb: Path) -> None:
     text = read(fsys(deb), "usr/share/bash-completion/completions/creds")
     assert "_python_argcomplete" in text and " creds" in text
+
+
+def test_the_scripts_write_and_delete_the_apt_source(deb: Path) -> None:
+    assert read(fsys(deb), "usr/share/maya-creds/npstash.sources") == (PACKAGING / "npstash.sources").read_text()
+    postinst = read(ctrl(deb), "postinst")
+    install = "install -D -m 0644 /usr/share/maya-creds/npstash.sources /etc/apt/sources.list.d/npstash.sources"
+    assert postinst.index("pip install") < postinst.index(install)
+    purge = read(ctrl(deb), "postrm").split('if [ "$1" = purge ]; then')[1]
+    assert "if ! ls /usr/share/*/npstash.sources >/dev/null 2>&1; then" in purge
+    assert "rm -f /etc/apt/sources.list.d/npstash.sources" in purge
 
 
 def test_the_scripts_are_valid_shell(deb: Path) -> None:

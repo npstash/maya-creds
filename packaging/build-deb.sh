@@ -27,7 +27,8 @@ fi
 umask 022
 stage="$root/.local_assets/deb/${package}_${version}_all"
 rm -rf "$stage"
-mkdir -p "$stage/DEBIAN" "$stage/opt/$package/src" "$stage/usr/bin" "$stage/usr/share/bash-completion/completions"
+mkdir -p "$stage/DEBIAN" "$stage/opt/$package/src" "$stage/usr/bin" "$stage/usr/share/bash-completion/completions" \
+    "$stage/usr/share/$package"
 
 # The CLI with its templates, also the hidden files. No bytecode.
 cp -R "$root/src/maya_creds_cli" "$stage/opt/$package/src/"
@@ -35,6 +36,7 @@ find "$stage/opt/$package/src" -depth \( -name __pycache__ -o -name '*.py[co]' \
 
 sed "s/@VERSION@/$version/g" "$here/requirements.txt.in" > "$stage/opt/$package/requirements.txt"
 cp "$here/creds" "$stage/usr/bin/creds"
+cp "$here/npstash.sources" "$stage/usr/share/$package/npstash.sources"
 printf '%s\n' "$completion" > "$stage/usr/share/bash-completion/completions/creds"
 cp "$here/postinst" "$here/postrm" "$stage/DEBIAN/"
 

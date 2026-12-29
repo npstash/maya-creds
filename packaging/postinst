@@ -1,5 +1,5 @@
 #!/bin/sh
-# Make the virtual environment of maya-creds and install the requirements into it.
+# Make the virtual environment of maya-creds and install the requirements into it. Write the apt source.
 set -e
 prefix=/opt/maya-creds
 venv="$prefix/.venv"
@@ -27,6 +27,8 @@ case "$1" in
             echo "maya-creds: make sure that GitHub and PyPI are reachable, then run: dpkg --configure maya-creds" >&2
             exit 1
         fi
+        # The apt source of the npstash packages. Each npstash package writes the same file.
+        install -D -m 0644 /usr/share/maya-creds/npstash.sources /etc/apt/sources.list.d/npstash.sources
         ;;
     abort-upgrade|abort-remove|abort-deconfigure)
         ;;
